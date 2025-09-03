@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ========== BASE ========== */
+@layer base {
+  :root { color-scheme: light; }
+
+  /* Crisp text + default colors */
+  html, body { @apply antialiased text-neutral-900 bg-neutral-100; }
+
+  /* Smooth scroll (auto-disables for reduced motion below) */
+  html:focus-within { scroll-behavior: smooth; }
+
+  /* Universal keyboard focus (visible only when tabbing) */
+  *:focus { outline: none; }
+  *:focus-visible { @apply ring-2 ring-primary ring-offset-2 ring-offset-white; }
+
+  /* Honor reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* Nice text selection */
+  ::selection { @apply bg-primary/20; }
+}
+
+/* ========== COMPONENTS ========== */
+@layer components {
+  /* Cards */
+  .card { @apply bg-white rounded-2xl shadow-soft p-4; }
+
+  /* Buttons */
+  .btn { @apply inline-flex items-center justify-center px-4 py-2 rounded-md font-medium transition duration-150 ease-in-out; }
+  .btn-primary { @apply btn bg-primary text-white hover:brightness-95 active:brightness-90 focus-visible:ring-2 ring-offset-2 ring-offset-white; }
+  .btn-outline { @apply btn border hover:bg-neutral-50 focus-visible:ring-2 ring-offset-2 ring-offset-white; }
+
+  /* Links */
+  .link { @apply underline decoration-1 underline-offset-2 hover:opacity-80 focus-visible:no-underline; }
+
+  /* Form controls */
+  .input    { @apply w-full border rounded px-3 py-2 transition duration-150 placeholder:text-gray-400 focus:ring-2 focus:ring-primary focus:border-primary; }
+  .select   { @apply w-full border rounded px-3 py-2 transition duration-150 focus:ring-2 focus:ring-primary focus:border-primary; }
+  .textarea { @apply w-full border rounded px-3 py-2 transition duration-150 focus:ring-2 focus:ring-primary focus:border-primary; }
+
+  /* Tables (optional helpers) */
+  .table { @apply w-full border-separate border-spacing-y-2; }
+  .th    { @apply text-left text-sm font-semibold text-gray-600; }
+  .td    { @apply bg-white rounded-lg p-3 text-sm; }
+}
+
+/* ========== UTILITIES ========== */
+@layer utilities {
+  /* Subtle custom scrollbars */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+  }
+  .scrollbar-thin::-webkit-scrollbar { width: 8px; height: 8px; }
+  .scrollbar-thin::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+}
